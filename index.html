@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spendly | Expense Tracker</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/expenses.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <a class="brand" href="#">
+        <span class="brand-mark">$</span>
+        <span>spendly</span>
+      </a>
+
+      <div class="sidebar-label">MENU</div>
+
+      <nav class="main-nav">
+        <button class="nav-link active" data-page="dashboard">
+          <span class="nav-icon">▦</span>
+          Dashboard
+        </button>
+
+        <button class="nav-link" data-page="expenses">
+          <span class="nav-icon">↗</span>
+          Expenses
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <header class="topbar">
+
+        <div class="mobile-brand">
+          <span class="brand-mark">$</span>
+          spendly
+        </div>
+
+        <div class="breadcrumb">
+          Workspace <span>/</span>
+          <strong id="page-label">Dashboard</strong>
+        </div>
+
+        <div class="topbar-right">
+          <span class="status-dot"></span>
+          <span>Local data only</span>
+        </div>
+
+      </header>
+
+      <!-- DASHBOARD PAGE -->
+      <section id="dashboard-page" class="page active">
+
+        <div class="page-heading">
+
+          <div>
+            <p class="eyebrow">YOUR FINANCES AT A GLANCE</p>
+            <h1>Dashboard</h1>
+            <p class="muted">
+              Here's what's happening with your spending.
+            </p>
+          </div>
+
+          <button class="primary-button" id="dashboard-add-button">
+            ＋ Add expense
+          </button>
+
+        </div>
+
+        <!-- SUMMARY CARDS -->
+        <div class="summary-grid">
+
+          <article class="summary-card main-summary">
+
+            <div class="card-top">
+              <span>Total expenses</span>
+              <span class="card-symbol">$</span>
+            </div>
+
+            <div class="summary-value" id="total-expenses">
+              $0.00
+            </div>
+
+            <div class="summary-foot">
+              <span class="mini-dot"></span>
+              <span>All recorded expenses</span>
+            </div>
+
+          </article>
+
+          <article class="summary-card">
+
+            <div class="card-top">
+              <span>This month</span>
+              <span class="card-symbol green">↗</span>
+            </div>
+
+            <div class="summary-value" id="monthly-expenses">
+              $0.00
+            </div>
+
+            <div class="summary-foot">
+              <span>Current month spending</span>
+            </div>
+
+          </article>
+
+          <article class="summary-card">
+
+            <div class="card-top">
+              <span>Transactions</span>
+              <span class="card-symbol purple">≡</span>
+            </div>
+
+            <div class="summary-value" id="transaction-count">
+              0
+            </div>
+
+            <div class="summary-foot">
+              <span>Expenses recorded</span>
+            </div>
+
+          </article>
+
+        </div>
+
+        <!-- DASHBOARD CONTENT -->
+        <div class="dashboard-grid">
+
+          <article class="panel chart-panel">
+
+            <div class="panel-heading">
+
+              <div>
+                <h2>Spending by category</h2>
+                <p class="muted">Where your money goes</p>
+              </div>
+
+              <span class="panel-period">All time</span>
+
+            </div>
+
+            <div class="chart-wrap">
+              <canvas id="category-chart"></canvas>
+
+              <div id="chart-empty" class="chart-empty">
+                Add expenses to see your spending breakdown.
+              </div>
+            </div>
+
+            <div id="category-legend" class="category-legend"></div>
+
+          </article>
+
+          <article class="panel recent-panel">
+
+            <div class="panel-heading">
+
+              <div>
+                <h2>Recent transactions</h2>
+                <p class="muted">Your latest activity</p>
+              </div>
+
+              <button class="text-button" id="view-all-button">
+                View all →
+              </button>
+
+            </div>
+
+            <div id="recent-transactions" class="recent-list"></div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- EXPENSE MANAGEMENT PAGE -->
+      <section id="expenses-page" class="page">
+
+        <div class="page-heading">
+
+          <div>
+            <p class="eyebrow">KEEP EVERYTHING ORGANIZED</p>
+            <h1>Expenses</h1>
+            <p class="muted">
+              Add, edit, and keep track of your transactions.
+            </p>
+          </div>
+
+          <button class="primary-button" id="add-expense-button">
+            ＋ Add expense
+          </button>
+
+        </div>
+
+        <article class="panel expenses-panel">
+
+          <!-- SEARCH AND FILTERS -->
+          <div class="toolbar">
+
+            <div class="search-box">
+              <span>⌕</span>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Search expenses..."
+              >
+            </div>
+
+            <select id="category-filter">
+              <option value="all">All categories</option>
+            </select>
+
+            <select id="sort-filter">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="highest">Highest amount</option>
+              <option value="lowest">Lowest amount</option>
+            </select>
+
+          </div>
+
+          <!-- EXPENSE TABLE -->
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th>EXPENSE</th>
+                  <th>CATEGORY</th>
+                  <th>DATE</th>
+                  <th>AMOUNT</th>
+                  <th></th>
+                </tr>
+              </thead>
+
+              <tbody id="expenses-table-body"></tbody>
+
+            </table>
+
+            <div id="expenses-empty" class="empty-state">
+
+              <div class="empty-icon">＋</div>
+
+              <strong>No expenses yet</strong>
+
+              <p>Add your first expense to get started.</p>
+
+              <button class="primary-button" id="empty-add-button">
+                Add expense
+              </button>
+
+            </div>
+
+          </div>
+
+          <div class="table-footer" id="table-footer"></div>
+
+        </article>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ADD / EDIT EXPENSE MODAL -->
+  <dialog id="expense-dialog" class="expense-dialog">
+
+    <form id="expense-form">
+
+      <div class="dialog-heading">
+
+        <div>
+          <p class="eyebrow">TRANSACTION DETAILS</p>
+          <h2 id="dialog-title">Add expense</h2>
+        </div>
+
+        <button
+          type="button"
+          class="close-button"
+          id="close-dialog"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <input type="hidden" id="expense-id">
+
+      <label for="title-input">Expense name</label>
+
+      <input
+        id="title-input"
+        name="title"
+        type="text"
+        maxlength="60"
+        placeholder="e.g. Grocery shopping"
+        required
+      >
+
+      <div class="form-row">
+
+        <div>
+          <label for="amount-input">Amount (USD)</label>
+
+          <input
+            id="amount-input"
+            name="amount"
+            type="number"
+            min="0.01"
+            step="0.01"
+            placeholder="0.00"
+            required
+          >
+        </div>
+
+        <div>
+          <label for="category-input">Category</label>
+
+          <select
+            id="category-input"
+            name="category"
+            required
+          >
+            <option value="">Choose category</option>
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Entertainment</option>
+            <option>Health</option>
+            <option>Education</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+      </div>
+
+      <label for="date-input">Date</label>
+
+      <input
+        id="date-input"
+        name="date"
+        type="date"
+        required
+      >
+
+      <label for="description-input">
+        Description <span class="optional">(optional)</span>
+      </label>
+
+      <textarea
+        id="description-input"
+        name="description"
+        rows="3"
+        maxlength="180"
+        placeholder="Add a note..."
+      ></textarea>
+
+      <p id="form-error" class="form-error"></p>
+
+      <div class="dialog-actions">
+
+        <button
+          type="button"
+          class="secondary-button"
+          id="cancel-dialog"
+        >
+          Cancel
+        </button>
+
+        <button type="submit" class="primary-button">
+          Save expense
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+
+</body>
+</html>
