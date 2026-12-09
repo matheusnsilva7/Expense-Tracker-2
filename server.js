@@ -30,14 +30,6 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/reports", reportsRoutes);
 app.use("/api/budgets", budgetRoutes);
 
-// API health check
-app.get("/api/health", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "Expense Tracker API is running!",
-  });
-});
-
 // Handle unknown API endpoints
 app.use("/api", (req, res) => {
   res.status(404).json({
