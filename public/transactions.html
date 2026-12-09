@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense Tracker | Transactions</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+
+    <script src="js/transactions.js" defer></script>
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-icon">E</div>
+          <h2>Expense<span>Tracker</span></h2>
+        </div>
+
+        <nav class="sidebar-nav">
+          <p class="nav-label">MENU</p>
+
+          <a href="index.html" class="nav-link">
+            <span class="nav-icon">▦</span>
+            Dashboard
+          </a>
+
+          <a href="transactions.html" class="nav-link active">
+            <span class="nav-icon">↔</span>
+            Transactions
+          </a>
+
+          <a href="reports.html" class="nav-link">
+            <span class="nav-icon">▥</span>
+            Reports
+          </a>
+
+          <a href="budgets.html" class="nav-link">
+            <span class="nav-icon">◷</span>
+            Budgets
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <h1>Transactions</h1>
+            <p>Manage your income and expenses.</p>
+          </div>
+
+          <button class="primary-button" id="addTransactionButton">
+            + Add Transaction
+          </button>
+        </header>
+
+        <!-- Transaction Summary -->
+        <section class="summary-grid">
+          <div class="summary-card">
+            <div class="summary-top">
+              <span>Total Transactions</span>
+              <div class="card-icon balance-icon">▤</div>
+            </div>
+            <h2 id="transactionCount">0</h2>
+            <p class="card-description">Recorded transactions</p>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-top">
+              <span>Total Income</span>
+              <div class="card-icon income-icon">↗</div>
+            </div>
+            <h2 id="transactionIncome">R$ 0,00</h2>
+            <p class="card-description">All recorded income</p>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-top">
+              <span>Total Expenses</span>
+              <div class="card-icon expense-icon">↘</div>
+            </div>
+            <h2 id="transactionExpenses">R$ 0,00</h2>
+            <p class="card-description">All recorded expenses</p>
+          </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="content-card filters-card">
+          <div class="section-heading">
+            <div>
+              <h2>All Transactions</h2>
+              <p>Search and filter your financial activity.</p>
+            </div>
+          </div>
+
+          <div class="filters-container">
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search transactions..."
+              class="filter-input"
+            />
+
+            <select id="typeFilter" class="filter-input">
+              <option value="">All Types</option>
+              <option value="Income">Income</option>
+              <option value="Expense">Expense</option>
+            </select>
+
+            <select id="categoryFilter" class="filter-input">
+              <option value="">All Categories</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills">Bills</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Health">Health</option>
+              <option value="Education">Education</option>
+              <option value="Other">Other</option>
+            </select>
+
+            <input
+              type="date"
+              id="startDateFilter"
+              class="filter-input"
+              aria-label="Start date"
+            />
+
+            <input
+              type="date"
+              id="endDateFilter"
+              class="filter-input"
+              aria-label="End date"
+            />
+
+            <button id="clearFiltersButton" class="secondary-button">
+              Clear
+            </button>
+          </div>
+
+          <!-- Transactions Table -->
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Transaction</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th class="amount-column">Amount</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody id="transactionsTableBody">
+                <tr>
+                  <td colspan="6" class="table-message">
+                    Loading transactions...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+         <footer class="footer">
+          Expense Tracker &copy; 2026. All rights reserved.
+        </footer>
+      </main>
+    </div>
+
+    <!-- Add/Edit Transaction Modal -->
+    <div class="modal-overlay" id="transactionModal">
+      <div class="modal">
+        <div class="modal-header">
+          <div>
+            <h2 id="modalTitle">Add Transaction</h2>
+            <p>Enter your transaction details below.</p>
+          </div>
+
+          <button class="close-button" id="closeModalButton">&times;</button>
+        </div>
+
+        <form id="transactionForm">
+          <div class="form-group">
+            <label for="title">Transaction Title</label>
+            <input
+              type="text"
+              id="title"
+              placeholder="Example: Grocery Shopping"
+              maxlength="100"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="amount">Amount (R$)</label>
+              <input
+                type="number"
+                id="amount"
+                placeholder="0.00"
+                min="0.01"
+                step="0.01"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="type">Transaction Type</label>
+              <select id="type" required>
+                <option value="Expense">Expense</option>
+                <option value="Income">Income</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Health">Health</option>
+                <option value="Education">Education</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" required />
+            </div>
+          </div>
+
+          <div id="formMessage" class="form-message"></div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="secondary-button"
+              id="cancelModalButton"
+            >
+              Cancel
+            </button>
+
+            <button type="submit" class="primary-button" id="saveButton">
+              Save Transaction
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,20 +1,27 @@
+
 # Overview
 
-Expense Tracker is a simple web application built with HTML, CSS, and JavaScript. It helps users manage their personal finances by recording expenses, organizing transactions into categories, and monitoring their spending.
+Expense Tracker is a web application built with HTML, CSS, JavaScript, Node.js, Express.js, and MongoDB. It helps users manage their personal finances by recording income and expenses, organizing transactions into categories, creating budgets, and monitoring their financial activity.
 
 With this application, users can:
 
-- Add new expenses with a title, amount, category, and date.
-- Select an expense category, including Food, Transport, Shopping, Bills, Entertainment, Health, Education, and Other.
-- Edit and delete existing expenses.
-- View a list of recorded transactions.
-- Calculate and display the total amount spent.
-- Organize expenses by category.
-- Track spending and review previous transactions.
+- Add new income and expense transactions.
+- Edit and delete existing transactions.
+- Organize transactions by category.
+- Search and filter transactions by date, category, and type.
+- View total income, total expenses, and available balance.
+- Monitor recent transactions through a financial dashboard.
+- Create monthly budgets and set spending limits for different categories.
+- Track budget usage and remaining amounts.
+- View financial reports and spending statistics.
+- Compare monthly income and expenses.
+- Visualize spending patterns using charts.
 
-The purpose of this project was to improve my JavaScript skills by building a practical application with real user interactions. I wanted to practice working with arrays, objects, functions, DOM manipulation, event handling, and data management while creating something useful for tracking personal expenses.
+The purpose of this project was to improve my JavaScript and web development skills by building a full-stack application with real user interactions. I wanted to practice working with frontend development, server-side programming, REST APIs, database integration, asynchronous functions, and data management while creating something useful for tracking personal finances.
 
-The application uses JavaScript to manage expense records, handle user interactions, and calculate spending totals. Each expense is stored as an object containing an ID, title, amount, category, and date.
+The application uses Node.js and Express.js to handle server-side operations and provide data to the frontend through REST API endpoints. MongoDB is used to store transactions and budget information, while Mongoose provides a way to define database models and interact with the database.
+
+The application is organized into multiple pages, including a Dashboard, Transactions, Reports, and Budgets. Each page retrieves and displays information based on data stored in the database.
 
 # Development Environment
 
@@ -24,31 +31,47 @@ The application was developed using:
 - HTML5
 - CSS3
 - JavaScript
-- Web Browser
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- Chart.js
+- npm
+- Git and GitHub
 
-The project uses HTML to create the page structure, CSS to design the interface and layout, and JavaScript to handle the application logic and user interactions.
+The frontend uses HTML to create the page structure, CSS for the design and layout, and JavaScript to handle user interactions and communicate with the backend.
 
-It also uses browser features such as:
+The backend uses Node.js and Express.js to create the local server, manage API requests, process application data, and communicate with the database.
 
-- **DOM API:** Updates the page dynamically when users add, edit, or delete expenses.
-- **Event Listeners:** Handles user actions such as submitting forms, selecting categories, and clicking buttons.
-- **Local Storage:** Saves expense records in the browser so the data remains available after closing or refreshing the page.
-- **JavaScript Array Methods:** Manages expense records and calculates spending information.
+It also uses the following technologies and features:
+
+- **MongoDB:** Stores application data, including financial transactions and budgets.
+- **Mongoose:** Defines database models and manages communication between the application and MongoDB.
+- **Express.js:** Handles server routes and REST API endpoints for retrieving, creating, updating, and deleting information.
+- **REST API:** Allows the frontend to communicate with the backend using HTTP requests.
+- **Fetch API:** Sends requests from the frontend to the backend and retrieves application data.
+- **Chart.js:** Creates charts to visualize financial information and spending patterns.
+- **Environment Variables:** Stores configuration information and database connection credentials securely.
+- **Async/Await:** Handles asynchronous operations, including database queries and API requests.
 
 # Useful Websites
 
 - [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web)
 - [JavaScript Documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+- [Node.js Documentation](https://nodejs.org/docs/latest/api/)
+- [Express.js Documentation](https://expressjs.com/)
+- [MongoDB Documentation](https://www.mongodb.com/docs/)
+- [Mongoose Documentation](https://mongoosejs.com/docs/)
+- [Chart.js Documentation](https://www.chartjs.org/docs/latest/)
 - [W3Schools JavaScript Tutorial](https://www.w3schools.com/js/)
-- [CSS Documentation](https://developer.mozilla.org/en-US/docs/Web/CSS)
-- [HTML Documentation](https://developer.mozilla.org/en-US/docs/Web/HTML)
 
 # Future Work
 
-- Add charts to visualize expenses by category.
-- Add monthly and yearly spending reports.
-- Allow users to filter expenses by date and category.
-- Add income tracking to calculate the user's balance.
-- Improve the application design for mobile devices.
-- Add budget limits for different expense categories.
-- Add the ability to export expense records to CSV.
+- Add recurring transactions for monthly bills and regular income.
+- Improve financial reports with more detailed statistics.
+- Add additional charts to compare spending over different periods.
+- Allow users to export financial reports and transactions to CSV.
+- Add transaction attachments and notes.
+- Improve budget notifications and spending alerts.
+- Add user authentication and individual financial accounts.
+- Improve the application design and responsiveness for mobile devices.
